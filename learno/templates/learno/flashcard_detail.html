@@ -1,0 +1,289 @@
+{% extends 'learno/base.html' %}
+
+{% block content %}
+<div class="container-fluid mt-5">
+    <div  class="wholecontainer">
+
+        <div class="row">
+            <!-- Left Side: Flashcard -->
+            <div class="col-md-6 p-4 flashcard-container">
+                <div class="section-header">
+                    <h2 class="text-center mb-3">{{ flashcard.title }}</h2>
+                    <p class="text-center text-muted mb-4 purpose-text">{{ flashcard.purpose }}</p>
+                </div>
+
+                <div class="d-flex justify-content-center">
+                    <div class="flashcard">
+                        <div class="flashcard-inner" id="flashcardInner">
+                            <div class="flashcard-front" id="flashcardFront">
+                                <p class="text-center">{{ flashcard.front }}</p>
+                            </div>
+                            <div class="flashcard-back" id="flashcardBack">
+                                <p class="text-center">{{ flashcard.back }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Features -->
+            <div class="col-md-6 p-4 controls-container">
+                <div class="glass-panel">
+                    <h3 class="text-center mb-4">Customize Your Flashcard</h3>
+
+                    <!-- Color Pickers -->
+                    <div class="form-group text-center mb-4">
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label for="frontColorPicker" class="form-label">Front Color</label>
+                                <input type="color" class="form-control form-control-color mx-auto color-picker" id="frontColorPicker" value="#ffffff">
+                            </div>
+                            <div class="col-6">
+                                <label for="backColorPicker" class="form-label">Back Color</label>
+                                <input type="color" class="form-control form-control-color mx-auto color-picker" id="backColorPicker" value="#007bff">
+                            </div>
+                        </div>
+                        <button class="btn custom-btn apply-btn" onclick="applyColor()">
+                            <i class="fas fa-paint-brush"></i> Apply Colors
+                        </button>
+                    </div>
+
+                    <!-- Additional Features -->
+                    <div class="text-center control-buttons">
+                        <h4 class="mb-3">Extra Features</h4>
+                        <button class="btn custom-btn reset-btn" onclick="resetFlashcard()">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                        <button class="btn custom-btn flip-btn" onclick="flipFlashcard()">
+                            <i class="fas fa-repeat"></i> Flip
+                        </button>
+                        <button class="btn custom-btn random-btn" onclick="randomColors()">
+                            <i class="fas fa-random"></i> Random
+                        </button>
+                    </div>
+
+                    <!-- Back to Home Button -->
+                    <div class="text-center mt-5">
+                        <a href="{% url 'home' %}" class="btn custom-btn home-btn">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>   
+</div>
+
+<!-- Custom Styles -->
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+    {% comment %} body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    } {% endcomment %}
+     .wholecontainer{
+        background-color:white;
+        border-radius:20px;
+     }
+
+    .section-header h2 {
+        font-weight: 600;
+        color: #2c3e50;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .purpose-text {
+        font-size: 1.1rem;
+        color: #666;
+    }
+
+    .flashcard-container {
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+        background-color:rgb(150, 247, 179);
+        
+        
+    }
+
+    .controls-container {
+        display: flex;
+        justify-content: center;
+        align-items: start;
+    }
+
+    .glass-panel {
+        {% comment %} background: rgba(255, 255, 255, 0.95); {% endcomment %}
+        border-radius: 20px;
+        padding: 1rem;
+        {% comment %} box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15); {% endcomment %}
+       
+    }
+
+    .flashcard {
+        width: 450px;
+        height: 280px;
+        perspective: 1500px;
+        margin: 20px auto;
+    }
+
+    .flashcard-inner {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .flashcard-front, .flashcard-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        padding: 30px;
+        text-align: center;
+        font-size: 1.25rem;
+        transition: all 0.3s ease;
+    }
+
+    .flashcard-front {
+        background: #ffffff;
+        border: 3px solid #e1e8ed;
+    }
+
+    .flashcard-back {
+        background: #007bff;
+        color: white;
+        transform: rotateY(180deg);
+        border: 3px solid #0056b3;
+    }
+
+    .custom-btn {
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        margin: 5px;
+        border: none;
+    }
+
+    .apply-btn {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .reset-btn {
+        background: #ff6b6b;
+        color: white;
+    }
+
+    .flip-btn {
+        background: #4dabf7;
+        color: white;
+    }
+
+    .random-btn {
+        background: #845ef7;
+        color: white;
+    }
+
+    .home-btn {
+        background: #e9ecef;
+        color: #495057;
+    }
+
+    .custom-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .color-picker {
+        width: 100px;
+        height: 40px;
+        padding: 2px;
+        border-radius: 10px;
+        border: 2px solid #e1e8ed;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .color-picker:hover {
+        transform: scale(1.05);
+    }
+
+    .control-buttons {
+        margin-top: 2rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-panel {
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    .flashcard-container {
+        animation: fadeIn 0.6s ease-out;
+    }
+</style>
+
+<!-- JavaScript -->
+<script>
+    // Previous JavaScript code remains the same
+    // Apply Colors to both sides
+    function applyColor() {
+        const frontColor = document.getElementById('frontColorPicker').value;
+        const backColor = document.getElementById('backColorPicker').value;
+        const flashcardFront = document.getElementById('flashcardFront');
+        const flashcardBack = document.getElementById('flashcardBack');
+        
+        flashcardFront.style.backgroundColor = frontColor;
+        flashcardBack.style.backgroundColor = backColor;
+        
+        // Adjust text colors
+        flashcardFront.style.color = getContrastYIQ(frontColor);
+        flashcardBack.style.color = getContrastYIQ(backColor);
+    }
+
+    // Reset to default colors
+    function resetFlashcard() {
+        document.getElementById('frontColorPicker').value = '#ffffff';
+        document.getElementById('backColorPicker').value = '#007bff';
+        applyColor();
+    }
+
+    // Manual flip control
+    let isFlipped = false;
+    function flipFlashcard() {
+        const flashcardInner = document.getElementById('flashcardInner');
+        isFlipped = !isFlipped;
+        flashcardInner.style.transform = isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+    }
+
+    // Random colors for both sides
+    function randomColors() {
+        document.getElementById('frontColorPicker').value = '#' + Math.floor(Math.random()*16777215).toString(16);
+        document.getElementById('backColorPicker').value = '#' + Math.floor(Math.random()*16777215).toString(16);
+        applyColor();
+    }
+
+    // Contrast helper function
+    function getContrastYIQ(hexcolor) {
+        hexcolor = hexcolor.replace("#", "");
+        const r = parseInt(hexcolor.substr(0,2),16);
+        const g = parseInt(hexcolor.substr(2,2),16);
+        const b = parseInt(hexcolor.substr(4,2),16);
+        const yiq = ((r*299)+(g*587)+(b*114))/1000;
+        return yiq >= 128 ? 'black' : 'white';
+    }
+</script>
+{% endblock %}

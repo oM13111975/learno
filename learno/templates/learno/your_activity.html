@@ -1,0 +1,206 @@
+{% extends 'learno/base.html' %}
+
+{% block content %}
+<div class="activity-container">
+    {% comment %} <h2 class="section-title mb-4" style="color:red;font-size:32px;font-weight:bold">Your Activity</h2> {% endcomment %}
+
+    <!-- Created Quizzes Section -->
+    <div class="section mb-4">
+        <h3 class="section-subtitle mb-3"style="color:darkblue;font-size:28px;">Your Created Quizzes</h3>
+        {% if created_quizzes %}
+            <div class="quiz-grid">
+                {% for quiz in created_quizzes %}
+                    <div class="card quiz-card">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ quiz.title }}</h6>
+                            <p class="mb-1">Created on: {{ quiz.created_at }}</p>
+                                <div class="d-flex" style="gap:0.9rem">
+                                    <a href="{% url 'quiz_analyses' quiz.id %}" class="btn btn-primary" style="border-radius: 20px; width: 50%; border: none;">
+                                        View Analysis
+                                    </a>
+                                    <form action="{% url 'delete_quiz' quiz.id %}" method="post" style="width: 50%;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger" style="border-radius: 20px; width: 100%; border: none;">
+                                            Delete 
+                                        </button>
+                                    </form>
+                                </div>    
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">You haven't created any quizzes yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Created Flashcards Section -->
+    <div class="section mb-4">
+        <h3 class="section-subtitle mb-3" style="color:darkblue;font-size:28px">Your Created Flashcards</h3>
+        {% if created_flashcards %}
+            <div class="flashcard-grid">
+                {% for flashcard in created_flashcards %}
+                    <div class="card flashcard-card" >
+                        <div class="card-body" >
+                            <h6 class="card-title">{{ flashcard.title }}</h6>
+                            <p class="mb-1"><strong>Purpose:</strong> {{ flashcard.purpose }}</p>
+                                <div class="d-flex" style="gap:1rem">
+                                    <a href="{% url 'flashcard_detail' flashcard.id %}" class="btn btn-primary" style="border-radius:20px;width:50%;border:none">
+                                        View Flashcard
+                                    </a>
+                                    <form action="{% url 'delete_flashcard' flashcard.id %}" method="post" style="width: 40%;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger" style="border-radius: 20px; width: 100%; border: none;">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>    
+                           
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">You haven't created any flashcards yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Quiz Attempts Section -->
+    <div class="section">
+        <h3 class="section-subtitle mb-3 " style="color:darkblue;font-size:28px">Your Quiz Attempts</h3>
+        {% if attempts %}
+            <div class="attempt-grid">
+                {% for attempt in attempts %}
+                    <div class="card attempt-card">
+                        <div class="card-body">
+                            <h6 class="card-title" >{{ attempt.quiz.title }}</h6>
+                            <div class="result-details">
+                                <p class="mb-1"><strong>Score:</strong> {{ attempt.score }} / {{ attempt.quiz.questions.count }}</p>
+                                <p class="mb-0"><strong>Attempted on:</strong> {{ attempt.attempted_at }}</p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">You haven't attempted any quizzes yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    :root {
+        --dark-bg: #10114b;
+        --darker-bg: #EBF8FF;
+        --card-bg: #ffffff;
+        --hover-bg: rgb(208, 208, 212);
+        --text-color: black;
+        --muted-text: black;
+    }
+
+    .activity-container {
+        padding: 2rem;
+        margin-left: 10px;
+        background-color: var(--darker-bg);
+        min-height: 100vh;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    
+    }
+
+    .section-subtitle {
+        font-size: 1.25rem;
+        {% comment %} font-weight: bold; {% endcomment %}
+        color: var(--text-color);
+    }
+
+    .section {
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .quiz-grid, .attempt-grid, .flashcard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease;
+        height: 180px;
+        
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: var(--text-color);
+        margin-bottom: 0.5rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .btn-primary {
+        background-color: blue;
+        transition: background-color 0.3s ease;
+    }
+    {% comment %} .btn-danger{
+        width:20px;
+    } {% endcomment %}
+
+    .btn-primary:hover {
+        background-color: darkblue;
+    }
+
+    .result-details {
+        margin-top: 1rem;
+        font-size: 0.95rem;
+        color: var(--muted-text);
+    }
+
+    .result-details p {
+        line-height: 1.4;
+    }
+
+    @media (max-width: 991px) {
+        .activity-container {
+            margin-left: 0;
+        }
+    }
+</style>
+
+<script>
+    // Apply random colors to buttons
+    document.addEventListener('DOMContentLoaded', function() {
+        const buttons = document.querySelectorAll('.btn-primary');
+        const colors = ['green', 'purple', 'orange', 'red'];
+        
+        buttons.forEach((button, index) => {
+            button.style.backgroundColor = colors[index % colors.length];
+        });
+    });
+
+    function filterQuizzes() {
+        let input = document.getElementById('search-input').value.toLowerCase();
+        let quizzes = document.querySelectorAll('.quiz-card');
+
+        quizzes.forEach(quiz => {
+            let title = quiz.getAttribute('data-title');
+            if (title.includes(input)) {
+                quiz.classList.remove('hidden');
+            } else {
+                quiz.classList.add('hidden');
+            }
+        });
+    }
+</script>
+{% endblock %}

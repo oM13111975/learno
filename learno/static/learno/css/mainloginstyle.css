@@ -1,0 +1,117 @@
+ /* Sticky for the left section */
+ .sticky-section {
+    position: sticky;
+    top: 0; /* Keeps it at the top as you scroll */
+    height: 100vh; /* Make it take full viewport height */
+    overflow: hidden; /* Prevents content from overflowing */
+    z-index: 1; /* Make sure it stays on top */
+}
+
+/* Allow the right section to scroll independently */
+.scrollable-section {
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 99;
+    
+}
+.imgblock img {
+    object-fit: cover; 
+    height: 100%;
+    width: 100%;
+}
+
+.container-fluid {
+    padding: 0;
+}
+
+
+.signup {
+    margin: 70px;
+}
+
+.signupstyle {
+    font-weight: bold;
+    color: grey;
+    text-decoration: none;
+    padding-right: 30px;
+    float: left;
+}
+
+.loginstyle {
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.imgblock {
+    position: relative;
+    display: inline-block;
+}
+
+.text {
+    position: absolute;
+    top: 80%;  
+    left: 20%;  
+    transform: translate(-50%, -50%);  /* Adjust the text to be perfectly centered */
+    color: rgb(255, 255, 255); 
+    font-size: 55px;  
+    font-weight: bold;
+    
+    
+}
+
+.text1 {
+    position: absolute;  /* Position the text absolutely over the image */
+    top: 8%;  /* Center the text vertically */
+    left: 8%;  /* Center the text horizontally */
+    font-size: 50px;  /* Font size */
+    font-weight: bold;
+}
+
+.text2 {
+    position: absolute;  /* Position the text absolutely over the image */
+    top: 15%;  /* Center the text vertically */
+    left: 8%;  /* Center the text horizontally */
+    font-size: 50px;  /* Font size */
+    font-weight: bold;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1rem 0;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+}
+.btn-signup:hover {
+    background-color:rgb(48, 49, 50);
+    color: white;
+}
+.warning {
+    color: red;
+    font-size: 14px;
+    display: none; 
+}
+
+input[type="text"], input[type="password"] {
+    text-align: left; 
+}
+
+
+@media (max-width: 900px) {
+    /* Stack sections vertically */
+    .sticky-section {
+        display: none;
+    }
+
+    
+}

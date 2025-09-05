@@ -1,0 +1,826 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizlet Clone</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --dark-bg: #10114b;
+            --darker-bg: #EBF8FF;
+            {% comment %} #EBF8FF; {% endcomment %}
+            --sidebar-bg: #131357;
+            --card-bg: #ffffff;
+            --hover-bg:rgb(208, 208, 212);
+            --text-color: black;
+            --muted-text: black;
+            --lighter-bg: black;
+        }
+
+        body {
+            background-color: var(--darker-bg);
+            color: var(--text-color);
+            min-height: 100vh;
+            font-family:'Comic Sans MS', cursive, sans-serif;
+            
+            font-size: 100%;
+            line-height: 1.625;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            {% comment %} background-color:rgb(171, 232, 247); {% endcomment %}
+            background-color:white;
+
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+            width: 280px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 1rem;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .main-content {
+            transition: margin-left 0.3s ease-in-out;
+        }
+
+        .navbar {
+            margin-top: 1.5rem;
+            background-color: var(--darker-bg) !important;
+            margin-bottom:1.2rem;
+        }
+
+        .nav-link {
+            color: var(--text-color) !important;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--hover-bg);
+        }
+
+        .nav-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-section-title {
+            color: var(--muted-text);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+        }
+
+        .search-input {
+            background-color: var(--card-bg) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: var(--lighter-bg) !important;
+            width:100%;
+            border-radius: 20px;
+            
+            
+        }
+
+        .search-input::placeholder {
+            color: var(--muted-text);
+        }
+
+
+        .card {
+            background-color: var(--card-bg);
+            border: none;
+            color: var(--text-color);
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-radius: 20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.2);
+
+        }
+        .card:hover{
+            transform: translateY(-5px);
+
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Distribute content with space between */
+            height: 100%; /* Make the body fill the card height */
+            
+
+        }
+
+
+        .card h6 {
+            font-size: 1.5rem; /* Slightly larger title font */
+            font-weight: 500; /* Semi-bold for emphasis */
+            color: var(--lighter-bg);
+            margin-bottom: 0.5rem;
+            white-space: nowrap; /* Prevent text wrapping */
+            overflow: hidden; /* Hide overflowing text */
+            text-overflow: ellipsis; /* Add ellipsis for long text */
+        }
+
+        .card p.mb-1 {
+            font-size: 0.85rem; /* Make the text smaller */
+            margin-bottom: 0.5rem; /* Add spacing below the terms */
+            color: var(--muted-text);
+            align-self: flex-start; /* Align to the left */
+        }
+
+        .card p.mb-3 {
+            font-size: 0.9rem;
+            color: var(--muted-text);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card p {
+            font-size: 0.95rem; /* Smaller text for terms */
+            color: var(--muted-text);
+            margin: 0.25rem 0;
+        }
+
+        .card .badge {
+            font-size: 0.85rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 1rem;
+            background-color: #6c757d;
+            color: white;
+        }
+
+
+        .notification-badge {
+            background-color: #ff3366;
+            color: white;
+            border-radius: 50%;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+
+        .create-button {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+        }
+        .custom-button {
+            background-color:blue;
+            border-radius: 8px;
+            color: var(--text-color);
+        }
+
+        .upgrade-button {
+            background-color: #ffc107;
+            color: #000;
+            border: none;
+            padding: 0.375rem 1rem;
+            font-size: 0.875rem;
+            border-radius: 0.375rem;
+        }
+
+        .sidebar.collapsed{
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header{
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        sidebar-content{
+            padding: 1rem 0;
+        }
+
+        .toggle-btn {
+            width: fit-content;
+            margin-top: 1rem;
+            position: fixed;
+            left: 1rem;
+            top: 1rem;
+            z-index: 1001;
+            background-color: var(--sidebar-hover);
+            border:none;
+            color: var(--text-color);
+        }
+
+        .carousel-control-next, .carousel-control-prev{
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #flashcardCarousel:hover.carousel-control-next, #flashcardCarousel:hover.carousel-control-prev{
+            opacity: 1;
+        }
+        
+    /* Phone screens (<= 767px) */
+    
+    @media (max-width: 950px) {
+        /* Navbar adjustments */
+        .navbar {
+            margin-top: 0.5rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--darker-bg) !important;
+        }
+    
+        .search-input {
+            font-size: 0.9rem;
+            padding-left: 2rem;
+            width: 100%; /* Ensure search bar takes full width */
+        }
+    
+        .bi-search {
+            left: 10px !important;
+            font-size: 0.9rem;
+        }
+    
+        .create-button {
+            width: 28px;
+            height: 28px;
+        }
+    
+        .upgrade-button {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+    
+        .profile-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 0.9rem;
+        }
+    
+        /* Compact layout */
+        .navbar .d-flex {
+            gap: 0.50rem !important;
+            {% comment %} flex-wrap: wrap; /* Allow items to wrap to the next line */ {% endcomment %}
+        }
+    
+        /* Reduce main content margin */
+        .main-content {
+            margin-left: 0 !important;
+        }
+    
+        /* Adjust carousel margins */
+        #quizCarousel, #flashcardCarousel {
+            margin-left: 10px !important;
+            margin-right: 10px !important;
+        }
+    
+        /* Make navbar items smaller */
+        .navbar-brand {
+            font-size: 1rem;
+        }
+    
+        .nav-link {
+            font-size: 0.9rem;
+            padding: 0.25rem 0.5rem;
+        }
+    
+        /* Ensure navbar is always visible */
+        .navbar-collapse {
+            display: flex !important;
+            flex-direction: column;
+        }
+    
+        /* Adjust dropdown menu */
+        .dropdown-menu {
+            min-width: 200px;
+            font-size: 0.9rem;
+        }
+    }
+
+
+        @media (max-width: 991px) {
+            .sidebar {
+                transform: translateX(-100%); /* Hide sidebar by default on mobile */
+            }
+        
+            .sidebar.collapsed {
+                transform: translateX(0); /* Show sidebar when toggled */
+            }
+            .main-content {
+                margin-left: 0 !important;
+            }
+            .toggle-btn {
+                display: block; /* Ensure toggle button is visible on mobile */
+                position: fixed;
+                left: 1rem;
+                top: 1rem;
+                z-index: 1001;
+                background-color: var(--sidebar-hover);
+                border: none;
+                color: var(--text-color);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .main-content {
+                margin-left: 280px;
+            }
+            
+        }
+        .main-content{
+            margin-left:290px;
+        }
+
+        .dropdown-menu {
+            background-color: var(--card-bg);
+            min-width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .profile-menu {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .profile-icon {
+            background-color: orange;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        .dropdown-header {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+        .dropdown-divider {
+            border-color: #6668d8;
+            margin: 10px 0;
+        }
+        .dropdown-item {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            transition: background-color 0.2s;
+        }
+        .dropdown-item:hover {
+            background-color: #ffefde;
+            color: #000;
+        }
+        .dropdown-item-text {
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <button class="btn toggle-btn btn-lg" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3 style="margin-left:25px;color:blue" >Learno</h3>
+        </div>
+        
+        <div class="sidebar-content">
+            <nav class="nav flex-column">
+                <a class="nav-link" href="#">
+                    <i class="bi bi-house"></i>
+                    Home
+                </a>
+                <a class="nav-link" href="{%url 'your_activity'%}">
+                    <i class="bi bi-folder"></i>
+                    Your Activity
+                </a>
+                <a class="nav-link d-flex" href="#">
+                    <i class="bi bi-bell"></i>
+                    Notifications
+                    <span class="notification-badge">2</span>
+                </a>
+            </nav>
+            <hr>
+          
+            
+            <div class="section-title">Start here</div>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="{%url 'create_flashcard'%}">
+                    <i class="bi bi-card-text"></i>
+                    Flashcards
+                </a>
+                <a class="nav-link" href="#books">
+                    <i class="bi bi-book"></i>
+                    Study Guides
+                </a>
+                <a class="nav-link" href="{%url 'create_quiz'%}">
+                    <i class="bi bi-pencil-square"></i>
+                    Practice Tests
+                </a>
+                <a class="nav-link" href="#">
+                    <i class="bi bi-lightbulb"></i>
+                    Expert Solutions
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+
+    
+    <div class="main-content">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                
+                
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <div class="d-flex align-items-center w-100 gap-3">
+                        
+                        
+                        <form method="GET" action="{% url 'home' %}" class="d-flex flex-grow-1 position-relative">
+                            <i class="bi bi-search position-absolute" style="left: 5px; top: 50%; transform: translateY(-50%); color: var(--muted-text)"></i> 
+
+                            <input type="search" name="q" class="form-control search-input ps-4" placeholder=" Search quiz, flashcards, books..." value="{{ request.GET.q }}">
+                            <button type="submit" class="btn btn-primary ms-2" style="border-radius:20px">Search</button>
+                        </form>
+                        <div class="dropdown">
+                            <button class="create-button custom-button" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-plus-lg " style="color:white"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{%url 'create_flashcard'%}">Flashcard Set</a></li>
+                                <li><a class="dropdown-item" href="{%url 'create_quiz'%}">Practice Test</a></li>
+                                
+                            </ul>
+                        </div>
+                        <button class="upgrade-button d-none d-sm-block" style="border-radius:20px">Upgrade: free 7-day trial</button>
+                        <div class="dropdown">
+                            <div class="profile-menu" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                <div class="profile-icon"><i class="bi bi-person-circle"></i></div>
+                            </div>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
+                                <li>
+                                    <h6 class="dropdown-header"> {{ user.username }}</h6>
+                                    <p class="dropdown-item-text" style="color:green">{{user.email_id }}</p>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                               
+                           
+                                <li><a class="dropdown-item" href="{% url 'logout' %}">Log out</a></li>
+                                
+                                {% comment %} <li><a class="dropdown-item" href="#">Privacy policy</a></li>
+                                <li><a class="dropdown-item" href="#">Help and feedback</a></li>
+                                <li><a class="dropdown-item" href="#">Upgrade</a></li> {% endcomment %}
+                            </ul>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </nav>
+       
+
+
+
+        <div id="quizCarousel" class="carousel slide" data-bs-ride="carousel" style="margin-left:25px;margin-right:25px">
+            <h3 class="mb-4">Available Quiz</h3>
+
+            <div class="carousel-inner">
+                {% for quiz in quizzes %}
+                    {% if forloop.first %}
+                    <div class="carousel-item active">
+                        <div class="row">
+                    {% elif forloop.counter0|divisibleby:3 %}
+                    </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row">
+                    {% endif %}
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">{{ quiz.title }}</h6>
+                                <p class="card-text">{{ quiz.description }}</p>
+                                <a href="{% url 'take_quiz' quiz.id %}" class="btn btn-primary take-quiz-btn" style="border-radius:20px;width:50%;border:none">Take Quiz</a>
+                                {% comment %} <a href="{% url 'take_quiz' quiz.id %}" class="btn btn-primary" style="border-radius:20px;width:50%">Take Quiz</a> {% endcomment %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if forloop.last %}
+                        </div>
+                    </div>
+                    {% endif %}
+                {% empty %}
+                <div class="carousel-item active">
+                    <p class="text-center">No quizzes available yet. Create your own quiz!</p>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Carousel Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#quizCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#quizCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+        <!-- Flashcard Section -->
+       <!-- Flashcard Section -->
+<div class="container mt-5">
+    <h3 class="mb-4">Available Flashcards</h3>
+    {% if flashcards %}
+    <div id="flashcardCarousel" class="carousel slide" data-bs-ride="carousel" style="margin-left:25px;margin-right:25px">
+        <div class="carousel-inner">
+            {% for flashcard in flashcards %}
+                {% if forloop.first %}
+                <div class="carousel-item active">
+                    <div class="row">
+                {% elif forloop.counter0|divisibleby:3 %}
+                </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="row">
+                {% endif %}
+                
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ flashcard.title }}</h6>
+                            <p class="mb-1"><strong>Purpose:</strong> {{ flashcard.purpose }}</p>
+                            <p class="card-text">{{ flashcard.description }}</p>
+                            <a href="{% url 'flashcard_detail' flashcard.id %}" class="btn view-flashcard-btn" style="border-radius:20px;width:50%;border:none;color:white">View Flashcards</a>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if forloop.last %}
+                    </div>
+                </div>
+                {% endif %}
+            {% empty %}
+            <div class="carousel-item active">
+                <p class="text-center">No flashcards available yet. Create your own flashcards!</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Carousel Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#flashcardCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#flashcardCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <p class="text-center">No flashcards available yet. Create your own flashcards!</p>
+    </div>
+    {% endif %}
+</div>
+<div id="books">
+<h3 class="mb-4">Popular Books</h3>
+            <div id="textbookCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row g-4">
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card h-100 d-flex flex-row">
+                                    <img src="{% static 'learno/css/physics-fundamental.jpg' %}" class="card-img-left" alt="Physics Fundamentals" style="width: 120px; height: 180px; object-fit: cover; border-radius: 8px;">
+                                    <div class="card-body d-flex flex-column justify-content-between">
+                                        <a href="https://drive.google.com/file/d/12WxyaSNk9NHy_UVS1dFyBu1pPtqebHxB/view" class="card-title text-decoration-none text-dark">Physics Fundamentals</a>
+                                        <p class="mb-1">12 chapters</p>
+                                        <p class="text-muted mb-0">
+                                            John Doe
+                                            <span class="badge bg-secondary">Author</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card h-100 d-flex flex-row">
+                                    <img src="{% static 'learno/css/fundamentals of chem.jpg' %}" class="card-img-left" alt="Advanced Chemistry" style="width: 120px; height: 180px; object-fit: cover; border-radius: 8px;">
+                                    <div class="card-body d-flex flex-column justify-content-between">
+                                        <a href="https://drive.google.com/drive/folders/1SsmavZhmYznSabNKJbPq1Ae4FIzC3eeF" class="card-title text-decoration-none text-dark">Fundamentals of Chemistry</a>
+                                        <p class="mb-1">15 chapters</p>
+                                        <p class="text-muted mb-0">
+                                            Jane Smith
+                                            <span class="badge bg-secondary">Author</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card h-100 d-flex flex-row">
+                                    <img src="{% static 'learno/css/bio.jpg' %}" class="card-img-left" alt="Introduction to Biology" style="width: 120px; height: 180px; object-fit: cover; border-radius: 8px;">
+                                    <div class="card-body d-flex flex-column justify-content-between">
+                                        <a href="https://www.basicbiology.net/wp-content/uploads/edd/2018/05/Basic-Biology-an-introduction.pdf" class="card-title text-decoration-none text-dark">Introduction to Biology</a>
+                                        <p class="mb-1">10 chapters</p>
+                                        <p class="text-muted mb-0">
+                                            Emily John
+                                            <span class="badge bg-secondary">Author</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-4">
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card h-100 d-flex flex-row">
+                                    <img src="{% static 'learno/css/Advanced.jpg' %}" class="card-img-left" alt="Advanced Engineering Mathematics" style="width: 120px; height: 180px; object-fit: cover; border-radius: 8px;">
+                                    <div class="card-body d-flex flex-column justify-content-between">
+                                        <a href="https://drive.google.com/file/d/1FisIzZgLwZDI37DiGCHjrKeK6xhV-pIy/view" class="card-title text-decoration-none text-dark">Advanced Engineering Mathematics</a>
+                                        <p class="mb-1">12 chapters</p>
+                                        <p class="text-muted mb-0">
+                                            John Doe
+                                            <span class="badge bg-secondary">Author</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card h-100 d-flex flex-row">
+                                    <img src="{% static 'learno/css/J.Calculus.png' %}" class="card-img-left" alt="Calculus" style="width: 120px; height: 180px; object-fit: cover; border-radius: 8px;">
+                                    <div class="card-body d-flex flex-column justify-content-between">
+                                        <a href="https://www.mymathscloud.com/api/download/modules/University/Textbooks/calculus-methods/4)Calculus%20Stewart.pdf?id=25358887" class="card-title text-decoration-none text-dark">Calculus</a>
+                                        <p class="mb-1">15 chapters</p>
+                                        <p class="text-muted mb-0">
+                                            Jane Smith
+                                            <span class="badge bg-secondary">Author</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card h-100 d-flex flex-row">
+                                    <img src="{% static 'learno/css/Realidades.jpeg' %}" class="card-img-left" alt="Realidades" style="width: 120px; height: 180px; object-fit: cover; border-radius: 8px;">
+                                    <div class="card-body d-flex flex-column justify-content-between">
+                                        <a href="https://drive.google.com/file/d/0B7xqArrgehvMalc0aU5pNGJ2eFU/edit?resourcekey=0-wlKQiIZDT0gM4thajJv0eQ" class="card-title text-decoration-none text-dark">Realidades</a>
+                                        <p class="mb-1">10 chapters</p>
+                                        <p class="text-muted mb-0">
+                                            Emily John
+                                            <span class="badge bg-secondary">Author</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#textbookCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#textbookCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div> 
+    </div>
+        
+        
+    
+    
+
+
+ 
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const mainContent = document.querySelector('.main-content');
+
+            sidebarToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('show');
+            });
+
+            // Close sidebar when clicking outside of it
+            document.addEventListener('click', function(event) {
+                const isClickInsideSidebar = sidebar.contains(event.target);
+                const isClickOnToggle = sidebarToggle.contains(event.target);
+
+                if (!isClickInsideSidebar && !isClickOnToggle && sidebar.classList.contains('show')) {
+                    sidebar.classList.remove('show');
+                }
+            });
+
+            // Adjust main content margin on window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 992) {
+                    mainContent.style.marginLeft = '280px';
+                } else {
+                    mainContent.style.marginLeft = '0';
+                }
+            });
+        });
+
+        
+    </script>
+    
+    <script>
+        function toggleSidebar() {
+            var sidebar = document.querySelector('.sidebar');
+            var mainContent = document.querySelector('.main-content');
+
+            // Toggle collapsed class on sidebar
+            sidebar.classList.toggle('collapsed');
+            
+            // Adjust the main content margin when the sidebar collapses
+            if (sidebar.classList.contains('collapsed')) {
+                mainContent.style.marginLeft = "80px";  // Adjust content width when sidebar is collapsed
+            } else {
+                mainContent.style.marginLeft = "280px";  // Default expanded width
+            }
+        }
+    </script>
+    <script>
+        function loadSettings() {
+        fetch('settings.html') // Ensure this file exists
+            .then(response => response.text())
+            .then(data => {
+                let content = document.querySelector('.main-content'); // Select the content container
+                if (content) {
+                    content.innerHTML = data; // Insert fetched content
+                } else {
+                    console.error('Error: Element with class "main-content" not found.');
+                }
+            })
+            .catch(error => console.error('Error loading settings:', error));
+        }
+    </script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Select all "Take Quiz" buttons
+            const takeQuizButtons = document.querySelectorAll('.take-quiz-btn,.view-flashcard-btn');
+    
+            // Define a fixed set of 4 colors
+            const colors = ['green', 'purple', 'orange', 'red'];
+    
+            // Apply colors to each button
+            takeQuizButtons.forEach((button, index) => {
+                // Use modulo to cycle through the colors if there are more than 4 buttons
+                const color = colors[index % colors.length];
+                button.style.backgroundColor = color;
+            });
+        });
+
+        window.addEventListener('resize', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.innerWidth <= 767) {
+                navbar.classList.add('mobile-nav');
+            } else {
+                navbar.classList.remove('mobile-nav');
+            }
+        });
+        
+        // Initialize navbar state on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.innerWidth <= 767) {
+                document.querySelector('.navbar').classList.add('mobile-nav');
+            }
+        });
+    </script>
+    
+</body>
+</html>

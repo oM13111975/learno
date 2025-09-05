@@ -1,0 +1,346 @@
+{% extends "learno/base.html" %}
+{% block content %}
+
+<div class="fun-container">
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+
+    <h2 class="fun-title">Create Your Magic Flashcard! ✨</h2>
+
+    <form method="post" class="fun-form">
+
+        {% csrf_token %}
+       
+
+        <div class="form-container rainbow-border">
+            <label for="title" class="fun-label">
+                <span class="star-icon">⭐</span> Give your flashcard a cool name:
+            </label>
+            <input type="text" id="title" name="title" class="fun-input" placeholder="Something awesome..." required>
+        </div>
+
+        <div class="form-container rainbow-border">
+            <label for="purpose" class="fun-label">
+                <span class="magic-icon">🎯</span> What's this flashcard for?
+            </label>
+            <textarea id="purpose" name="purpose" class="fun-input fun-textarea" placeholder="Tell us why you're making this..." required></textarea>
+        </div>
+      <div class="left-container">
+            <div class="flip-card-container">
+                <div class="flip-card">
+                    <div class="flip-card-inner" id="flipCard">
+                        <div class="flip-card-front">
+                            <div class="card-content">
+                                <label for="front" class="fun-label">Front Side 🎨</label>
+                                <textarea id="front" name="front" class="fun-input1" placeholder="Write something here..." required></textarea>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <div class="card-content">
+                                <label for="back" class="fun-label">Back Side 🎨</label>
+                                <textarea id="back" name="back" class="fun-input1" placeholder="And something here..." required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button type="button" class="fun-button flip-btn" onclick="flipCard()">
+                    Flip Card
+                </button>
+                <button type="submit" class="fun-button save-btn">
+                    Save Magic Card
+                </button>
+                <button type="button" class="fun-button save-btn" style="background-color:red;"><a href="{% url 'home' %}" style="text-decoration:none;color:white;">
+                    Home
+                </a>
+                </button>
+            </div>
+        </div>
+    </form> 
+   
+
+  
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+    {% comment %} body {
+        font-family: 'Comic Neue', cursive;
+        background: linear-gradient(135deg, #c2e9fb 0%, #a1c4fd 100%);
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+    } {% endcomment %}
+
+    .fun-container {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .fun-title {
+        text-align: center;
+        color: #4a4a4a;
+        font-size: 2.5em;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .rainbow-border {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        margin: 20px 0;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .rainbow-border::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: white;
+        
+    }
+
+    @keyframes rainbow {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 100% 50%; }
+    }
+    .left-container{
+        display:flex;
+    }
+
+    .fun-label {
+        font-size:30px;
+        color: #4a4a4a;
+        margin: 10px;
+        display: block;
+    }
+
+    .fun-input {
+        width: 100%;
+       
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: 'Comic Neue', cursive;
+    }
+    .fun-input1{
+        width: 100%;
+        height:30vh;
+       
+        
+        
+        border-radius: 20px;
+        font-size: 1rem;
+        
+        font-family: 'Comic Neue', cursive;
+        
+    }
+
+    .fun-input:focus {
+        border-color: #a1c4fd;
+        box-shadow: 0 0 10px rgba(161, 196, 253, 0.5);
+        outline: none;
+    }
+
+    .fun-textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .flip-card-container {
+        perspective: 1000px;
+        margin: 40px auto;
+    }
+
+    .flip-card {
+        width: 400px;
+        height: 400px;
+        margin: 0 auto;
+        
+    }
+    
+
+    .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-style: preserve-3d;
+    }
+
+    .flipped {
+        transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .flip-card-front {
+        background: linear-gradient(135deg, #FFB7B2, #FFDAC1);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .flip-card-back {
+        background: linear-gradient(135deg, #B5EAD7, #C7CEEA);
+        transform: rotateY(180deg);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .card-content {
+        width: 100%;
+    }
+
+    .fun-button {
+        width:70%;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'Comic Neue', cursive;
+        margin: 10px;
+        color: white;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        margin-top:120px;
+    }
+
+    .flip-btn {
+        color:white;
+
+        background:rgb(80, 218, 21);
+    }
+
+    .save-btn {
+        margin-top:20px;
+        background: orange;
+    }
+
+    .fun-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .button-container {
+        text-align: center;
+        margin: 30px 0;
+    }
+
+    .back-link {
+        display: inline-block;
+        text-decoration: none;
+        color: #4a4a4a;
+        font-size: 1.1em;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+        transform: scale(1.1);
+    }
+
+    .button-icon {
+        margin-right: 5px;
+    }
+
+    /* Floating clouds animation */
+    .clouds {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        overflow: hidden;
+        z-index: -1;
+    }
+
+    .cloud {
+        position: absolute;
+        background: white;
+        border-radius: 100px;
+        opacity: 0.8;
+    }
+
+    .cloud::before, .cloud::after {
+        content: '';
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+    }
+
+    .cloud1 {
+        width: 100px;
+        height: 40px;
+        left: 10%;
+        animation: float 20s linear infinite;
+    }
+
+    .cloud2 {
+        width: 60px;
+        height: 24px;
+        left: 50%;
+        animation: float 15s linear infinite;
+        animation-delay: -5s;
+    }
+
+    .cloud3 {
+        width: 80px;
+        height: 32px;
+        left: 80%;
+        animation: float 18s linear infinite;
+        animation-delay: -10s;
+    }
+
+    @keyframes float {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(400%); }
+    }
+</style>
+
+<script>
+    function flipCard() {
+        const card = document.getElementById("flipCard");
+        card.classList.toggle("flipped");
+    }
+
+    // Add fun confetti effect when saving
+    document.querySelector('form').addEventListener('submit', function(e) {
+        // You could add a confetti effect library here
+        // For now, we'll just add a simple animation
+        const buttons = document.querySelectorAll('.fun-button');
+        buttons.forEach(button => {
+            button.style.animation = 'bounce 0.5s';
+        });
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,170 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    <link rel="stylesheet" href="{% static 'learno/css/mainpagestyle.css' %}">
+
+    <title>Carousel Horizontal</title>
+    
+   
+</head>
+<body>
+    <div class="main-content">
+    <nav>
+       
+        <div class="navdiv">
+            <div class="nav-left">
+                <div class="logo"><a href="#">Learno</a></div>
+                {% comment %} <ul>
+                    <li><a href="#flashcard" >Flashcard</a></li>
+                    <li><a href="#test1">Quiz</a></li>
+                </ul> {% endcomment %}
+            </div>
+            
+            <ul class="nav-right">
+                <li><a href="#flashcard" >Flashcard</a></li>
+                <li><a href="#test1">Quiz</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="{% url 'mainsignup' %}">Sign In</a></li>
+            </ul>
+            
+        </div>
+    </nav>
+
+    <section class="home section" id="home">
+        <div class="home__container container grid">
+            <div class="home__data">
+                <h1 class="home__title">How do you want to study?</h1>
+                <p class="home__description">
+                    Master whatever you’re learning with Quizlet’s interactive flashcards, practice tests<br>and study activities.
+                </p>
+                <a href="{%url 'mainsignup'%}" class="button">Sign up for free</a>
+            </div>
+            <div class="home__images"></div>
+        </div>
+    </section>
+
+    <div class="container__carousel mt-5">
+        <div id="carouselExample" class="carousel slide" data-bs-ride="false" data-bs-interval="false">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="row">
+                        <div class="col">
+                            <img src="{% static 'learno/css/IMG_5108.PNG' %}" class="d-block" alt="Slide 1">
+                        </div>
+                        <div class="col">
+                            <img src="{% static 'learno/css/IMG_5107.PNG' %}" class="d-block" alt="Slide 2">
+                        </div>
+                        <div class="col">
+                            <img src="{% static 'learno/css/IMG_5109.PNG' %}" class="d-block" alt="Slide 3">
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="row">
+                        <div class="col">
+                            <img src="{% static 'learno/css/IMG_5108.PNG' %}" class="d-block" alt="Slide 4">
+                        </div>
+                        <div class="col">
+                            <img src="{% static 'learno/css/IMG_5110.PNG' %}" class="d-block" alt="Slide 5">
+                        </div>
+                        <div class="col">
+                            <img src="{% static 'learno/css/IMG_5106.PNG' %}" class="d-block" alt="Slide 6">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+    <div class="mid__container" id="flashcard">
+        <div class="text-container">
+        <p class="home__title2">Every class, every test, one
+             ultimate study app</p>
+           <p class="home__description2">
+            Create your own flashcards or find sets made by teachers, students, and experts. Study them anytime, anywhere with our free app.</p>
+        </div>
+        <img src="{% static 'learno/css/ZuNiTbVsGrYSvUQH_EN-GB1Flashcards.avif' %}" class="i1">
+    </div>
+    <div class="mid__container" id="test1">
+        <img src="{% static 'learno/css/ZpWfEx5LeNNTxK_U_learn-image.avif' %}" class="i2">
+        <div class="text-container">
+        <p class="home__title2">Test prep for any subject</p>
+           <p class="home__description2">Memorize anything with personalized practice tests and study sessions in Learn. 98% of students say Quizlet has improved their understanding.</p>
+           <a href="{%url 'mainsignup'%}" class="button2">Get Started</a>
+        </div>
+        
+        
+    </div>
+</div>
+    
+    <footer class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <!-- About Us Column -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h3>About Us</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-dark">About Quizlet</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Get the App</a></li>
+                    </ul>
+                </div>
+    
+                <!-- For Students Column -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h3>For Students</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-dark">Flashcard</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Test</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Learn</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Study Guide</a></li>
+                    </ul>
+                </div>
+    
+                <!-- For Teachers Column -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h3>For Teachers</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-dark">Blog</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Learno Plus for Teachers</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Checkpoint</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Country Column -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h3>Country</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none text-dark">India</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">USA</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">London</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Canada</a></li>
+                        <li><a href="#" class="text-decoration-none text-dark">Australia</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+    </footer>
+
+
+</body>
+</html>
